@@ -1,0 +1,732 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="color-scheme" content="light dark" />
+  <title>Your Name — Portfolio</title>
+  <style>
+    :root{
+      --bg: #0b1020;
+      --panel: rgba(255,255,255,.06);
+      --panel-2: rgba(255,255,255,.09);
+      --text: rgba(255,255,255,.92);
+      --muted: rgba(255,255,255,.70);
+      --faint: rgba(255,255,255,.55);
+      --border: rgba(255,255,255,.14);
+      --shadow: 0 12px 35px rgba(0,0,0,.35);
+      --accent: #7c5cff;
+      --accent-2: #3dd6d0;
+      --radius: 18px;
+      --max: 1040px;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      --sans: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
+    }
+
+    @media (prefers-color-scheme: light){
+      :root{
+        --bg: #f7f7fb;
+        --panel: rgba(10,20,40,.04);
+        --panel-2: rgba(10,20,40,.06);
+        --text: rgba(10,20,40,.92);
+        --muted: rgba(10,20,40,.70);
+        --faint: rgba(10,20,40,.55);
+        --border: rgba(10,20,40,.12);
+        --shadow: 0 12px 35px rgba(10,20,40,.12);
+      }
+    }
+
+    *{ box-sizing: border-box; }
+    html, body{ height: 100%; }
+    body{
+      margin: 0;
+      font-family: var(--sans);
+      color: var(--text);
+      background:
+        radial-gradient(1200px 600px at 15% 5%, rgba(124,92,255,.25), transparent 60%),
+        radial-gradient(900px 600px at 85% 10%, rgba(61,214,208,.18), transparent 55%),
+        radial-gradient(900px 600px at 50% 110%, rgba(124,92,255,.16), transparent 55%),
+        var(--bg);
+      line-height: 1.55;
+    }
+
+    a{ color: inherit; text-decoration: none; }
+    a:hover{ text-decoration: underline; text-underline-offset: 3px; }
+
+    .skip-link{
+      position: absolute;
+      left: -999px;
+      top: 8px;
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      padding: 10px 12px;
+      border-radius: 12px;
+      z-index: 999;
+    }
+    .skip-link:focus{ left: 8px; }
+
+    .wrap{
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 28px 18px 64px;
+    }
+
+    header{
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      background: linear-gradient(to bottom, rgba(0,0,0,.25), rgba(0,0,0,0));
+      border-bottom: 1px solid transparent;
+    }
+    @media (prefers-color-scheme: light){
+      header{ background: linear-gradient(to bottom, rgba(255,255,255,.75), rgba(255,255,255,0)); }
+    }
+
+    .nav{
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 14px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand{
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 200px;
+    }
+    .logo{
+      width: 36px;
+      height: 36px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(255,255,255,.25);
+    }
+    .brand .name{
+      font-weight: 700;
+      letter-spacing: .2px;
+    }
+    .brand .role{
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: -2px;
+    }
+
+    .navlinks{
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: flex-end;
+    }
+    .navlinks a{
+      font-size: 14px;
+      color: var(--muted);
+      padding: 8px 10px;
+      border-radius: 12px;
+      border: 1px solid transparent;
+    }
+    .navlinks a:hover{
+      color: var(--text);
+      border-color: var(--border);
+      background: var(--panel);
+      text-decoration: none;
+    }
+
+    .hero{
+      display: grid;
+      grid-template-columns: 1.6fr .9fr;
+      gap: 18px;
+      align-items: stretch;
+      margin-top: 22px;
+    }
+
+    .card{
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+
+    .hero-main{
+      padding: 22px;
+      overflow: hidden;
+      position: relative;
+    }
+    .hero-main::before{
+      content: "";
+      position: absolute;
+      inset: -2px;
+      background: radial-gradient(800px 280px at 18% 30%, rgba(124,92,255,.22), transparent 55%),
+                  radial-gradient(700px 260px at 85% 20%, rgba(61,214,208,.18), transparent 55%);
+      pointer-events: none;
+      opacity: .85;
+    }
+    .hero-main > *{ position: relative; }
+
+    .headline{
+      font-size: clamp(28px, 3.2vw, 44px);
+      line-height: 1.12;
+      margin: 0 0 10px;
+      letter-spacing: -0.4px;
+    }
+    .subhead{
+      margin: 0 0 16px;
+      color: var(--muted);
+      max-width: 70ch;
+    }
+
+    .chips{
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 12px 0 18px;
+      padding: 0;
+      list-style: none;
+    }
+    .chip{
+      font-size: 13px;
+      color: var(--muted);
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,.03);
+      padding: 7px 10px;
+      border-radius: 999px;
+    }
+
+    .cta{
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 10px;
+    }
+    .btn{
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: var(--panel);
+      color: var(--text);
+      font-weight: 600;
+      font-size: 14px;
+      text-decoration: none;
+    }
+    .btn.primary{
+      background: linear-gradient(135deg, rgba(124,92,255,.25), rgba(61,214,208,.18));
+      border-color: rgba(124,92,255,.35);
+    }
+    .btn:hover{ filter: brightness(1.06); text-decoration: none; }
+
+    .hero-side{
+      padding: 18px;
+      display: grid;
+      gap: 14px;
+      align-content: start;
+    }
+    .photo{
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      border-radius: 16px;
+      border: 1px dashed rgba(255,255,255,.28);
+      background:
+        linear-gradient(135deg, rgba(255,255,255,.06), rgba(255,255,255,.02));
+      display: grid;
+      place-items: center;
+      color: var(--faint);
+      font-size: 14px;
+    }
+    .quick{
+      padding: 14px;
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,.03);
+    }
+    .quick h3{
+      margin: 0 0 10px;
+      font-size: 14px;
+      letter-spacing: .2px;
+      color: var(--muted);
+      text-transform: uppercase;
+    }
+    .quick .line{
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 8px 0;
+      border-top: 1px solid rgba(255,255,255,.08);
+    }
+    .quick .line:first-of-type{ border-top: 0; padding-top: 0; }
+    .label{ color: var(--muted); font-size: 14px; }
+    .value{ color: var(--text); font-size: 14px; text-align: right; }
+
+    main{
+      margin-top: 18px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+    }
+
+    section{
+      padding: 22px;
+    }
+    .section-title{
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+    .section-title h2{
+      margin: 0;
+      font-size: 18px;
+      letter-spacing: .2px;
+    }
+    .section-title .hint{
+      color: var(--muted);
+      font-size: 13px;
+      font-family: var(--mono);
+    }
+
+    .grid{
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 12px;
+    }
+
+    .skills .pill{
+      grid-column: span 4;
+      padding: 12px;
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,.03);
+      min-height: 54px;
+    }
+    .pill b{ display:block; font-size: 14px; margin-bottom: 4px; }
+    .pill span{ display:block; color: var(--muted); font-size: 13px; }
+
+    .timeline{
+      display: grid;
+      gap: 12px;
+    }
+    .job{
+      padding: 14px;
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,.03);
+    }
+    .job .top{
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px;
+      align-items: baseline;
+      margin-bottom: 6px;
+    }
+    .job h3{
+      margin: 0;
+      font-size: 16px;
+    }
+    .job .meta{
+      color: var(--muted);
+      font-size: 13px;
+      font-family: var(--mono);
+    }
+    .job ul{
+      margin: 10px 0 0;
+      padding-left: 18px;
+      color: var(--muted);
+    }
+    .job li{ margin: 6px 0; }
+
+    .projects .proj{
+      grid-column: span 6;
+      padding: 14px;
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,.03);
+      display: grid;
+      gap: 10px;
+      align-content: start;
+    }
+    .proj .title{
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      align-items: baseline;
+    }
+    .proj h3{ margin: 0; font-size: 16px; }
+    .proj .tags{
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .tag{
+      font-size: 12px;
+      padding: 4px 8px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      color: var(--muted);
+    }
+    .proj p{ margin: 0; color: var(--muted); }
+    .proj .links{
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 2px;
+    }
+    .proj .links a{
+      font-size: 13px;
+      color: var(--text);
+      padding: 8px 10px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,.02);
+    }
+
+    .contact-grid{
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 12px;
+      align-items: stretch;
+    }
+    .contact-card{
+      grid-column: span 6;
+      padding: 14px;
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,.03);
+    }
+    .contact-card h3{ margin: 0 0 10px; font-size: 15px; }
+    .contact-card .row{
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 8px 0;
+      border-top: 1px solid rgba(255,255,255,.08);
+      color: var(--muted);
+      font-size: 14px;
+    }
+    .contact-card .row:first-of-type{ border-top: 0; padding-top: 0; }
+    .contact-card .row a{ color: var(--text); }
+
+    footer{
+      margin-top: 18px;
+      color: var(--muted);
+      font-size: 13px;
+      text-align: center;
+      padding: 18px 8px 0;
+    }
+
+    /* Responsive */
+    @media (max-width: 900px){
+      .hero{ grid-template-columns: 1fr; }
+      .projects .proj{ grid-column: span 12; }
+      .skills .pill{ grid-column: span 6; }
+      .contact-card{ grid-column: span 12; }
+      .brand{ min-width: unset; }
+    }
+    @media (max-width: 520px){
+      .nav{ flex-direction: column; align-items: stretch; }
+      .navlinks{ justify-content: flex-start; }
+      .skills .pill{ grid-column: span 12; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header>
+    <div class="nav" role="navigation" aria-label="Primary">
+      <div class="brand">
+        <div class="logo" aria-hidden="true"></div>
+        <div>
+          <div class="name">Your Name</div>
+          <div class="role">Your Title · Location</div>
+        </div>
+      </div>
+      <div class="navlinks">
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#experience">Experience</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </div>
+  </header>
+
+  <div class="wrap">
+    <section class="hero">
+      <div class="card hero-main">
+        <h1 class="headline">Build a clear, modern portfolio in one page.</h1>
+        <p class="subhead">
+          Replace the placeholders on this page with your resume details (summary, skills, experience, projects, and contact).
+          Add your photo and links (GitHub, LinkedIn, portfolio, etc.) to make this site production-ready.
+        </p>
+
+        <ul class="chips" aria-label="Highlights">
+          <li class="chip">Highlight #1 (e.g., 5+ years experience)</li>
+          <li class="chip">Highlight #2 (e.g., Full‑stack / Data / Design)</li>
+          <li class="chip">Highlight #3 (e.g., Open to opportunities)</li>
+        </ul>
+
+        <div class="cta">
+          <a class="btn primary" href="#projects">View Projects</a>
+          <a class="btn" href="#contact">Get in Touch</a>
+          <a class="btn" href="#" target="_blank" rel="noreferrer">Download Resume (PDF)</a>
+        </div>
+      </div>
+
+      <aside class="card hero-side" aria-label="Profile sidebar">
+        <div class="photo">
+          Photo Placeholder<br />
+          <span style="font-family: var(--mono); font-size: 12px;">Replace with &lt;img src="..." /&gt;</span>
+        </div>
+
+        <div class="quick">
+          <h3>Quick Info</h3>
+          <div class="line">
+            <div class="label">Email</div>
+            <div class="value"><a href="mailto:you@example.com">you@example.com</a></div>
+          </div>
+          <div class="line">
+            <div class="label">Website</div>
+            <div class="value"><a href="#" target="_blank" rel="noreferrer">yourdomain.com</a></div>
+          </div>
+          <div class="line">
+            <div class="label">GitHub</div>
+            <div class="value"><a href="#" target="_blank" rel="noreferrer">github.com/you</a></div>
+          </div>
+          <div class="line">
+            <div class="label">LinkedIn</div>
+            <div class="value"><a href="#" target="_blank" rel="noreferrer">linkedin.com/in/you</a></div>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <main id="main">
+      <section id="about" class="card">
+        <div class="section-title">
+          <h2>About</h2>
+          <div class="hint">#about</div>
+        </div>
+        <p style="margin:0;color:var(--muted);max-width:80ch;">
+          Paste your professional summary here from your resume. Mention your core strengths, domain focus,
+          what you’re looking for, and a couple of impact metrics (performance, revenue, scale, time saved, etc.).
+        </p>
+      </section>
+
+      <section id="skills" class="card skills">
+        <div class="section-title">
+          <h2>Skills</h2>
+          <div class="hint">#skills</div>
+        </div>
+        <div class="grid">
+          <div class="pill">
+            <b>Languages</b>
+            <span>e.g., JavaScript, TypeScript, Python, Java</span>
+          </div>
+          <div class="pill">
+            <b>Frameworks</b>
+            <span>e.g., React, Node.js, Django, Spring</span>
+          </div>
+          <div class="pill">
+            <b>Databases</b>
+            <span>e.g., PostgreSQL, MySQL, MongoDB, Redis</span>
+          </div>
+          <div class="pill">
+            <b>Cloud / DevOps</b>
+            <span>e.g., AWS, GCP, Docker, Kubernetes, CI/CD</span>
+          </div>
+          <div class="pill">
+            <b>Tools</b>
+            <span>e.g., Git, Figma, Jira, Terraform</span>
+          </div>
+          <div class="pill">
+            <b>Strengths</b>
+            <span>e.g., system design, mentoring, performance</span>
+          </div>
+        </div>
+      </section>
+
+      <section id="experience" class="card">
+        <div class="section-title">
+          <h2>Experience</h2>
+          <div class="hint">#experience</div>
+        </div>
+
+        <div class="timeline">
+          <article class="job">
+            <div class="top">
+              <h3>Company Name — Job Title</h3>
+              <div class="meta">City · YYYY — YYYY</div>
+            </div>
+            <div class="meta">Team/Domain · Tech Stack (optional)</div>
+            <ul>
+              <li>Achievement/impact bullet (use metrics when possible).</li>
+              <li>Responsibility/initiative bullet (scope, scale, stakeholders).</li>
+              <li>Optimization/result bullet (latency, cost, quality, reliability).</li>
+            </ul>
+          </article>
+
+          <article class="job">
+            <div class="top">
+              <h3>Company Name — Job Title</h3>
+              <div class="meta">City · YYYY — YYYY</div>
+            </div>
+            <div class="meta">Team/Domain · Tech Stack (optional)</div>
+            <ul>
+              <li>Achievement/impact bullet.</li>
+              <li>Achievement/impact bullet.</li>
+              <li>Achievement/impact bullet.</li>
+            </ul>
+          </article>
+        </div>
+      </section>
+
+      <section id="projects" class="card projects">
+        <div class="section-title">
+          <h2>Projects</h2>
+          <div class="hint">#projects</div>
+        </div>
+
+        <div class="grid">
+          <article class="proj">
+            <div class="title">
+              <h3>Project Name</h3>
+              <span class="meta">YYYY</span>
+            </div>
+            <div class="tags" aria-label="Project tags">
+              <span class="tag">Tech 1</span>
+              <span class="tag">Tech 2</span>
+              <span class="tag">Tech 3</span>
+            </div>
+            <p>
+              1–2 lines describing the problem, your approach, and impact/outcome. Keep it crisp and specific.
+            </p>
+            <div class="links">
+              <a href="#" target="_blank" rel="noreferrer">Live Demo</a>
+              <a href="#" target="_blank" rel="noreferrer">Source Code</a>
+              <a href="#" target="_blank" rel="noreferrer">Case Study</a>
+            </div>
+          </article>
+
+          <article class="proj">
+            <div class="title">
+              <h3>Project Name</h3>
+              <span class="meta">YYYY</span>
+            </div>
+            <div class="tags" aria-label="Project tags">
+              <span class="tag">Tech 1</span>
+              <span class="tag">Tech 2</span>
+              <span class="tag">Tech 3</span>
+            </div>
+            <p>
+              1–2 lines describing the project. Mention scale, users, performance, or any measurable wins.
+            </p>
+            <div class="links">
+              <a href="#" target="_blank" rel="noreferrer">Live Demo</a>
+              <a href="#" target="_blank" rel="noreferrer">Source Code</a>
+              <a href="#" target="_blank" rel="noreferrer">Write-up</a>
+            </div>
+          </article>
+
+          <article class="proj">
+            <div class="title">
+              <h3>Project Name</h3>
+              <span class="meta">YYYY</span>
+            </div>
+            <div class="tags" aria-label="Project tags">
+              <span class="tag">Tech 1</span>
+              <span class="tag">Tech 2</span>
+            </div>
+            <p>
+              Short description. Focus on what you built and why it matters.
+            </p>
+            <div class="links">
+              <a href="#" target="_blank" rel="noreferrer">Source Code</a>
+              <a href="#" target="_blank" rel="noreferrer">Docs</a>
+            </div>
+          </article>
+
+          <article class="proj">
+            <div class="title">
+              <h3>Project Name</h3>
+              <span class="meta">YYYY</span>
+            </div>
+            <div class="tags" aria-label="Project tags">
+              <span class="tag">Tech 1</span>
+              <span class="tag">Tech 2</span>
+            </div>
+            <p>
+              Short description. Add a standout implementation detail or result.
+            </p>
+            <div class="links">
+              <a href="#" target="_blank" rel="noreferrer">Live Demo</a>
+              <a href="#" target="_blank" rel="noreferrer">Source Code</a>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section id="contact" class="card">
+        <div class="section-title">
+          <h2>Contact</h2>
+          <div class="hint">#contact</div>
+        </div>
+
+        <div class="contact-grid">
+          <div class="contact-card">
+            <h3>Reach me</h3>
+            <div class="row">
+              <div>Email</div>
+              <div><a href="mailto:you@example.com">you@example.com</a></div>
+            </div>
+            <div class="row">
+              <div>Phone</div>
+              <div><a href="tel:+10000000000">+1 (000) 000‑0000</a></div>
+            </div>
+            <div class="row">
+              <div>Location</div>
+              <div>Your City, Country</div>
+            </div>
+          </div>
+
+          <div class="contact-card">
+            <h3>Links</h3>
+            <div class="row">
+              <div>LinkedIn</div>
+              <div><a href="#" target="_blank" rel="noreferrer">linkedin.com/in/you</a></div>
+            </div>
+            <div class="row">
+              <div>GitHub</div>
+              <div><a href="#" target="_blank" rel="noreferrer">github.com/you</a></div>
+            </div>
+            <div class="row">
+              <div>Portfolio</div>
+              <div><a href="#" target="_blank" rel="noreferrer">yourdomain.com</a></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <footer>
+        <div>
+          © <span id="year"></span> Your Name · Built as a single-page portfolio · <a href="#top">Back to top</a>
+        </div>
+      </footer>
+    </main>
+  </div>
+
+  <script>
+    // Small enhancement: current year
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
